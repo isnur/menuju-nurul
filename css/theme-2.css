@@ -1,0 +1,1010 @@
+/* ============================================================
+   TEMA 2 — "Biru Jawa" (terang)
+   Aktif hanya bila URL mengandung ?theme=2 (class .theme-2 di <html>
+   dipasang oleh skrip kecil di <head> index.html). Semua aturan di file
+   ini diawali html.theme-2 sehingga tema 1 tidak terpengaruh sama sekali.
+   Elemen tambahan (bingkai foto, monogram, Save The Date, panel kiri
+   desktop, dll) dibuat oleh js/theme-2.js.
+
+   Pola dasar: latar putih & biru-keabuan (#6481A6) bermotif kawung,
+   kartu putih berbentuk kapsul / lengkung, aksen navy (#032262).
+   Di layar lebar undangan tampil sebagai kolom 450px di kanan dan
+   panel foto + nama di kiri.
+   ============================================================ */
+html.theme-2 {
+  --t2-navy: #032262;
+  --t2-navy-deep: #021641;
+  --t2-navy-soft: #384e7b;
+  --t2-blue: #5576b9;
+  --t2-slate: #6481a6;
+  --t2-paper: #f3f1ef;
+  --t2-text: #333333;
+  --t2-col: 450px;
+
+  /* Variabel tema 1 dipetakan ulang supaya komponen bawaan ikut biru */
+  --cream: #ffffff;
+  --cream-2: #eef2f8;
+  --ink: var(--t2-text);
+  --muted: #555b66;
+  --gold: var(--t2-navy);
+  --gold-soft: #9fb3da;
+  --sage: var(--t2-blue);
+  --shadow: 0 0 25px rgba(0, 0, 0, 0.1);
+  --radius: 12px;
+  --font-body: "Aref Ruqaa", "Cormorant Infant", serif;
+  --font-serif: "Cormorant Infant", serif;
+  --font-script: "Pinyon Script", cursive;
+
+  /* Pola batik kawung (garis tipis), versi navy & putih */
+  --t2-kawung: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23032262' stroke-opacity='.06' stroke-width='1'%3E%3Cellipse cx='28' cy='13' rx='6' ry='11'/%3E%3Cellipse cx='28' cy='43' rx='6' ry='11'/%3E%3Cellipse cx='13' cy='28' rx='11' ry='6'/%3E%3Cellipse cx='43' cy='28' rx='11' ry='6'/%3E%3Ccircle cx='28' cy='28' r='2.5'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='56' cy='0' r='3'/%3E%3Ccircle cx='0' cy='56' r='3'/%3E%3Ccircle cx='56' cy='56' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  --t2-kawung-strong: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 56 56'%3E%3Cg fill='%23ffffff' fill-opacity='.45' stroke='%23032262' stroke-opacity='.35' stroke-width='1.5'%3E%3Cellipse cx='28' cy='13' rx='6' ry='11'/%3E%3Cellipse cx='28' cy='43' rx='6' ry='11'/%3E%3Cellipse cx='13' cy='28' rx='11' ry='6'/%3E%3Cellipse cx='43' cy='28' rx='11' ry='6'/%3E%3Ccircle cx='28' cy='28' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  --t2-kawung-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.1' stroke-width='1'%3E%3Cellipse cx='28' cy='13' rx='6' ry='11'/%3E%3Cellipse cx='28' cy='43' rx='6' ry='11'/%3E%3Cellipse cx='13' cy='28' rx='11' ry='6'/%3E%3Cellipse cx='43' cy='28' rx='11' ry='6'/%3E%3Ccircle cx='28' cy='28' r='2.5'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='56' cy='0' r='3'/%3E%3Ccircle cx='0' cy='56' r='3'/%3E%3Ccircle cx='56' cy='56' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  /* Latar "pemandangan" pastel (biru muda, merah muda, putih) */
+  --t2-scene:
+    radial-gradient(90% 45% at 0% 100%, rgba(100, 129, 166, 0.5), transparent 70%),
+    radial-gradient(90% 45% at 100% 100%, rgba(100, 129, 166, 0.45), transparent 70%),
+    radial-gradient(70% 40% at 100% 0%, rgba(233, 186, 194, 0.55), transparent 70%),
+    radial-gradient(70% 40% at 0% 0%, rgba(150, 196, 212, 0.55), transparent 70%),
+    radial-gradient(60% 35% at 50% 45%, rgba(255, 255, 255, 0.9), transparent 75%);
+  --t2-btn: linear-gradient(75deg, #032262 0%, #021641 100%);
+  --t2-btn-soft: linear-gradient(75deg, #032262 0%, #384e7b 100%);
+  --t2-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='%23032262' stroke-width='2'/%3E%3Cpath d='M12 6.5V12l3.5 2.5' fill='none' stroke='%23032262' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+html.theme-2 body {
+  background: #fff;
+  color: var(--t2-text);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* ---------- Tombol ---------- */
+html.theme-2 .btn {
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  border-radius: 25px;
+}
+html.theme-2 .btn--primary,
+html.theme-2 .btn--light {
+  background: var(--t2-btn);
+  color: #fff;
+}
+html.theme-2 .btn--primary:hover { background: var(--t2-btn-soft); }
+html.theme-2 .btn--small { padding: 6px 18px; font-size: 0.82rem; }
+
+/* ---------- Tombol melayang ---------- */
+html.theme-2 .music-toggle { background: var(--t2-navy); }
+html.theme-2 .lang-toggle {
+  background: rgba(3, 34, 98, 0.55);
+  border-color: rgba(255, 255, 255, 0.6);
+  font-family: "Lexend", sans-serif;
+}
+html.theme-2 .lang-toggle:hover { background: rgba(3, 34, 98, 0.8); }
+
+/* ============================================================
+   UMUM: section, judul, bunga
+   ============================================================ */
+html.theme-2 .section {
+  position: relative;
+  overflow: hidden;
+  padding: 80px 0;
+  background: #fff;
+}
+html.theme-2 .section > .container { position: relative; z-index: 1; padding: 0 20px; }
+
+/* Section biru-keabuan */
+html.theme-2 :is(#ayat, .t2-savedate, #acara, #story, #galeri) {
+  background: var(--t2-slate) var(--t2-kawung-white);
+  color: #fff;
+}
+
+html.theme-2 .section-head { margin-bottom: 36px; }
+html.theme-2 .section-head__eyebrow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--t2-text);
+  margin-bottom: 4px;
+}
+html.theme-2 .section-head__title {
+  font-size: 34px;
+  line-height: 1.5;
+  color: var(--t2-text);
+}
+html.theme-2 .section-head__sub {
+  font-size: 14px;
+  color: var(--t2-text);
+  max-width: 360px;
+}
+html.theme-2 :is(#ayat, .t2-savedate, #acara, #story, #galeri) :is(.section-head__title, .section-head__sub) {
+  color: #fff;
+}
+
+
+/* ============================================================
+   COVER (terang, bingkai berlekuk + foto kapsul)
+   ============================================================ */
+html.theme-2 .cover {
+  align-items: center;
+  /* latar & bingkai ada di dua daun pintu (.t2-door), bukan di .cover */
+  background: transparent;
+  overflow: hidden;
+  perspective: 1600px;
+}
+html.theme-2 .cover__bg,
+html.theme-2 .cover__overlay { display: none; }
+
+/* ---------- Pintu: cover terbelah dua & terbuka ke dalam ---------- */
+html.theme-2 .t2-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  transition:
+    transform 1.6s cubic-bezier(0.65, 0, 0.3, 1) 0.3s,
+    opacity 0.5s ease 1.4s;
+}
+html.theme-2 .t2-door--l { left: 0; transform-origin: left center; }
+html.theme-2 .t2-door--r { right: 0; transform-origin: right center; }
+/* Tiap daun memuat latar selebar cover penuh supaya sambungannya mulus */
+html.theme-2 .t2-door__face {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 200%;
+  background: var(--t2-scene), var(--t2-kawung), var(--t2-paper);
+}
+html.theme-2 .t2-door--l .t2-door__face { left: 0; }
+html.theme-2 .t2-door--r .t2-door__face { right: 0; }
+html.theme-2 .t2-door__face::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  background: url("../assets/theme-2/bingkai.svg") no-repeat center / 100% 100%;
+}
+/* Bayangan di tepi tengah, muncul saat pintu bergerak */
+html.theme-2 .t2-door::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  opacity: 0;
+  transition: opacity 0.6s ease 0.3s;
+  pointer-events: none;
+}
+html.theme-2 .t2-door--l::after {
+  right: 0;
+  background: linear-gradient(90deg, transparent, rgba(3, 34, 98, 0.35));
+}
+html.theme-2 .t2-door--r::after {
+  left: 0;
+  background: linear-gradient(270deg, transparent, rgba(3, 34, 98, 0.35));
+}
+
+html.theme-2 .cover.is-open {
+  opacity: 1;
+  visibility: hidden;
+  transition: visibility 0s linear 2s;
+}
+html.theme-2 .cover.is-open .cover__content,
+html.theme-2 .cover.is-open .t2-birds {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+html.theme-2 .cover.is-open .t2-door--l { transform: rotateY(100deg); opacity: 0; }
+html.theme-2 .cover.is-open .t2-door--r { transform: rotateY(-100deg); opacity: 0; }
+html.theme-2 .cover.is-open .t2-door::after { opacity: 1; }
+html.theme-2 .cover__content {
+  z-index: 1;
+  /* "backwards" (bukan "both") agar fade-out saat pintu dibuka tidak ditahan animasi fadeUp */
+  animation-fill-mode: backwards;
+  color: var(--t2-text);
+  padding: 24px 40px;
+  max-width: var(--t2-col);
+  width: 100%;
+}
+html.theme-2 .t2-cover-photo {
+  width: 170px;
+  height: 230px;
+  margin: 0 auto 14px;
+  border-radius: 125px;
+  border: 4px double #fff;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.12);
+  background: var(--cover-mobile) center 25% / cover no-repeat, #dfe6f1;
+}
+html.theme-2 .cover__eyebrow,
+html.theme-2 .hero__eyebrow {
+  font-family: var(--font-script);
+  font-size: 30px;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 1;
+  color: var(--t2-text);
+  line-height: 1.4;
+}
+html.theme-2 .cover__names {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 34px;
+  line-height: 1.15;
+  color: var(--t2-navy);
+  margin: 2px 0 4px;
+}
+html.theme-2 .cover__date { font-size: 15px; letter-spacing: 0.04em; opacity: 1; font-weight: 700; }
+html.theme-2 .cover__guest { margin: 18px 0 16px; }
+html.theme-2 .cover__guest-label { font-size: 15px; opacity: 1; }
+html.theme-2 .cover__guest-name {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 20px;
+  border: 0;
+  padding: 0;
+  margin-top: 2px;
+}
+html.theme-2 .t2-name-note { font-size: 11px; font-style: italic; margin-top: 4px; }
+html.theme-2 #openBtn {
+  padding: 10px 30px;
+  border-radius: 20px;
+  font-size: 14px;
+  box-shadow: 0 6px 18px rgba(3, 34, 98, 0.3);
+}
+
+/* ============================================================
+   HERO (terang: bingkai + nama bertumpuk)
+   ============================================================ */
+html.theme-2 .hero {
+  background: var(--t2-scene), var(--t2-kawung), var(--t2-paper);
+  color: var(--t2-text);
+  align-items: center;
+  overflow: hidden;
+}
+html.theme-2 .hero__bg {
+  inset: 22px;
+  background: url("../assets/theme-2/bingkai.svg") no-repeat center / 100% 100%;
+}
+html.theme-2 .hero__overlay { display: none; }
+html.theme-2 .hero__content { z-index: 1; padding: 60px 40px; }
+html.theme-2 #heroNames,
+html.theme-2 #heroDate { display: none; }
+html.theme-2 .t2-hero-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 50px;
+  line-height: 1.05;
+  color: var(--t2-navy);
+  margin: 8px 0 10px;
+}
+html.theme-2 .t2-amp {
+  font-family: var(--font-serif);
+  font-style: italic;
+  text-transform: none;
+  font-weight: 500;
+  font-size: 38px;
+  line-height: 1.1;
+  margin: 2px 0 6px;
+  color: var(--t2-text);
+}
+html.theme-2 .t2-hero-date { font-size: 15px; font-weight: 700; letter-spacing: 0.08em; }
+html.theme-2 .hero__hashtag { font-family: var(--font-body); font-style: normal; font-size: 13px; color: var(--t2-navy); opacity: 0.85; }
+/* ikon "gulir ke bawah" */
+html.theme-2 .t2-scroll {
+  display: block;
+  width: 22px;
+  height: 34px;
+  margin: 26px auto 0;
+  border: 2px solid var(--t2-navy);
+  border-radius: 12px;
+  position: relative;
+  opacity: 0.75;
+}
+html.theme-2 .t2-scroll::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 4px;
+  height: 7px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--t2-navy);
+  animation: t2-scroll 1.8s ease-in-out infinite;
+}
+
+/* ============================================================
+   AYAT: kartu putih lengkung + slideshow foto + monogram
+   ============================================================ */
+html.theme-2 #ayat { padding: 70px 0 80px; }
+html.theme-2 #ayat > .container {
+  margin: 0 20px;
+  padding: 26px 26px 5em;
+  background: linear-gradient(rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.94)), var(--t2-kawung), #fff;
+  border-radius: 300px 300px 0 0;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.45);
+  color: var(--t2-text);
+}
+@media (min-width: 500px) {
+  html.theme-2 #ayat > .container { margin: 0 auto; max-width: 410px; }
+}
+html.theme-2 #ayat .ornament { display: none; }
+html.theme-2 .t2-quote-photo {
+  position: relative;
+  height: 420px;
+  border-radius: 300px 300px 0 0;
+  overflow: hidden;
+  background: #dfe6f1;
+}
+html.theme-2 .t2-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 30%;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+html.theme-2 .t2-slide.is-active { opacity: 1; animation: t2-kenburns 7s ease-out both; }
+html.theme-2 .t2-slide--cover { background-image: var(--cover-mobile); }
+
+html.theme-2 .t2-monogram {
+  position: relative;
+  width: 150px;
+  height: 130px;
+  margin: 26px auto 10px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--t2-navy);
+  font-size: 70px;
+  line-height: 1;
+}
+html.theme-2 .t2-monogram span { position: absolute; }
+html.theme-2 .t2-monogram__a { left: 12px; top: 0; }
+html.theme-2 .t2-monogram__b { right: 12px; bottom: 0; }
+html.theme-2 .quote__text {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--t2-text);
+}
+html.theme-2 .quote__source {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0;
+  color: var(--t2-text);
+  margin-top: 12px;
+}
+
+/* ============================================================
+   MEMPELAI: kartu kapsul bergaris navy
+   ============================================================ */
+html.theme-2 #mempelai { padding: 40px 0; }
+html.theme-2 #mempelai > .container {
+  margin: 0 16px;
+  padding: 6em 1.2em 8em;
+  background: rgba(255, 255, 255, 0.93);
+  border: 4px solid var(--t2-navy);
+  border-radius: 300px;
+}
+@media (min-width: 500px) {
+  html.theme-2 #mempelai > .container { margin: 0 auto; max-width: 418px; }
+}
+html.theme-2 #mempelai .section-head__eyebrow { margin-top: 18px; }
+html.theme-2 .couple__grid {
+  flex-direction: column;
+  align-items: center;
+  gap: 34px;
+}
+html.theme-2 .couple__card { position: relative; max-width: 330px; }
+html.theme-2 .couple__photo {
+  position: relative;
+  z-index: 3;
+  width: 200px;
+  height: 270px;
+  border-radius: 125px;
+  border: 4px double #fff;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.12);
+  background: #e6ecf5;
+  margin-bottom: 22px;
+}
+html.theme-2 .couple__name {
+  font-size: 34px;
+  line-height: 1.4;
+  color: var(--t2-navy);
+}
+html.theme-2 .couple__fullname {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--t2-text);
+  margin: 2px 0 8px;
+}
+html.theme-2 .couple__parents { font-size: 14px; color: var(--t2-text); }
+html.theme-2 .couple__ig {
+  background: var(--t2-btn-soft);
+  color: #fff;
+  border: 0;
+  border-radius: 25px;
+  padding: 4px 16px;
+  font-size: 12px;
+}
+
+/* ============================================================
+   SAVE THE DATE: foto Ken Burns memudar ke biru
+   ============================================================ */
+html.theme-2 .t2-savedate { padding: 380px 0 70px; text-align: center; }
+html.theme-2 .t2-savedate__photo,
+html.theme-2 .t2-closing-photo {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 600px;
+  overflow: hidden;
+}
+html.theme-2 .t2-savedate__photo::before,
+html.theme-2 .t2-closing-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cover-mobile) center 25% / cover no-repeat;
+  animation: t2-kenburns 14s ease-in-out infinite alternate;
+}
+html.theme-2 .t2-savedate__photo::after,
+html.theme-2 .t2-closing-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, var(--t2-slate) 100%);
+}
+html.theme-2 .t2-savedate .section-head { margin-bottom: 18px; }
+html.theme-2 .t2-savedate .section-head__title { text-shadow: 0 2px 12px rgba(3, 34, 98, 0.35); }
+html.theme-2 .t2-savedate__date { font-size: 15px; font-weight: 700; color: #fff; }
+html.theme-2 .countdown { gap: 10px; margin: 8px 0 26px; }
+html.theme-2 .countdown__item {
+  min-width: 70px;
+  padding: 6px 6px 4px;
+  border: 1px solid #fff;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: none;
+  color: #fff;
+}
+html.theme-2 .countdown__item span {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.1;
+}
+html.theme-2 .countdown__item small {
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+html.theme-2 #calendarBtn {
+  background: rgba(255, 255, 255, 0.93);
+  color: var(--t2-blue);
+  border: 0;
+  border-radius: 25px;
+  padding: 9px 26px;
+  font-size: 14px;
+}
+
+/* ============================================================
+   ACARA: kapsul berbingkai motif
+   ============================================================ */
+html.theme-2 #acara { padding-top: 40px; }
+html.theme-2 .events__grid { grid-template-columns: 1fr; gap: 40px; max-width: 360px; margin: 0 auto; }
+html.theme-2 .event-card {
+  border: 20px solid transparent;
+  border-radius: 250px;
+  padding: 4.2em 1em 4.6em;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.84)) padding-box,
+    var(--t2-kawung-strong) border-box,
+    linear-gradient(160deg, #a9bbdc 0%, #f0d5da 45%, #c9d6ec 70%, #8ea4cf 100%) border-box;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.35), inset 0 0 10px rgba(0, 0, 0, 0.18);
+  color: var(--t2-text);
+}
+html.theme-2 .event-card__name {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--t2-text);
+}
+html.theme-2 .event-card__name::after {
+  content: "";
+  display: block;
+  width: 70%;
+  height: 1px;
+  margin: 12px auto 14px;
+  background: var(--t2-text);
+}
+html.theme-2 .t2-has-date .event-card__date { display: none; }
+html.theme-2 .event-card__date { font-family: var(--font-body); font-weight: 700; }
+html.theme-2 .t2-evdate { line-height: 1; margin-bottom: 14px; }
+html.theme-2 .t2-evdate__day { font-family: var(--font-script); font-size: 42px; line-height: 1.3; color: #000; }
+html.theme-2 .t2-evdate__num {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 64px;
+  color: var(--t2-navy);
+}
+html.theme-2 .t2-evdate__my {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+html.theme-2 .event-card__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--t2-text);
+  margin-bottom: 14px;
+}
+html.theme-2 .event-card__time::before {
+  content: "";
+  width: 17px;
+  height: 17px;
+  flex: none;
+  background: var(--t2-clock) no-repeat center / contain;
+}
+html.theme-2 .t2-label {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 2px;
+}
+html.theme-2 .event-card__venue { font-weight: 700; font-size: 14px; }
+html.theme-2 .event-card__address { font-size: 14px; color: var(--t2-text); margin: 2px 0 16px; }
+
+/* ============================================================
+   LOVE STORY: kartu putih + titik hati
+   ============================================================ */
+html.theme-2 .story__timeline { padding-left: 46px; max-width: 400px; }
+html.theme-2 .story__timeline::before { left: 15px; top: 14px; bottom: 14px; width: 2px; background: rgba(255, 255, 255, 0.35); }
+html.theme-2 .story__item,
+html.theme-2 .story__item:last-child {
+  padding: 16px 18px;
+  margin-bottom: 26px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  color: var(--t2-text);
+  box-shadow: 0 6px 18px rgba(3, 34, 98, 0.15);
+}
+html.theme-2 .story__item:last-child { margin-bottom: 0; }
+html.theme-2 .story__item::before {
+  content: "\2665";
+  left: -46px;
+  top: 14px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: var(--t2-blue);
+  color: #fff;
+  font-size: 13px;
+  line-height: 30px;
+  text-align: center;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25);
+}
+html.theme-2 .story__item::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 22px;
+  border: 8px solid transparent;
+  border-left: 0;
+  border-right-color: rgba(255, 255, 255, 0.95);
+}
+html.theme-2 .story__year {
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--t2-navy);
+}
+html.theme-2 .story__title { font-weight: 700; font-size: 20px; color: var(--t2-text); }
+html.theme-2 .story__text { font-size: 14px; color: var(--t2-text); }
+
+/* ============================================================
+   GALERI: grid 2 kolom
+   ============================================================ */
+html.theme-2 #galeri { padding-top: 40px; }
+html.theme-2 .gallery__grid {
+  columns: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+html.theme-2 .gallery__grid img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 0;
+  box-shadow: 0 4px 14px rgba(3, 34, 98, 0.2);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ============================================================
+   WEDDING GIFT: kartu bergaris navy + kartu ATM
+   ============================================================ */
+html.theme-2 #gift > .container {
+  margin: 0 16px;
+  padding: 4em 1.2em;
+  border: 4px solid var(--t2-navy);
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.93);
+}
+@media (min-width: 500px) {
+  html.theme-2 #gift > .container { margin: 0 auto; max-width: 418px; }
+}
+html.theme-2 .gift__grid { gap: 22px; }
+html.theme-2 .gift-card,
+html.theme-2 .gift__address {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 18px 18px 16px;
+  border: 1px solid #fff;
+  border-radius: 12px;
+  color: #fff;
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgba(255, 255, 255, 0.14), transparent 60%),
+    radial-gradient(90% 60% at 0% 100%, rgba(85, 118, 185, 0.55), transparent 70%),
+    var(--t2-kawung-white),
+    linear-gradient(135deg, #2c4a86, #182c5a);
+  box-shadow: 0 8px 20px rgba(3, 34, 98, 0.28);
+  overflow: hidden;
+}
+/* chip kartu */
+html.theme-2 .gift-card::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 50px;
+  height: 37px;
+  background:
+    url("../assets/theme-2/chip.png") no-repeat center / contain;
+}
+html.theme-2 .gift-card__bank {
+  background: #fff;
+  color: var(--t2-navy);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  padding: 6px 18px;
+  border-radius: 8px;
+  opacity: 1;
+}
+html.theme-2 .t2-gift-label { font-weight: 700; font-size: 14px; margin-top: 14px; }
+html.theme-2 .gift-card__number {
+  font-family: "Lexend", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+html.theme-2 .gift-card__holder { font-style: italic; font-size: 14px; opacity: 1; margin: 6px 0 0; }
+html.theme-2 .gift-card .btn,
+html.theme-2 .gift-card .btn.copied {
+  align-self: flex-end;
+  margin-top: 10px;
+  background: #fff;
+  color: #1c273d;
+  border: 0;
+  border-radius: 25px;
+  padding: 4px 18px;
+}
+html.theme-2 .gift-card .btn.copied { background: #dbe6fb; }
+html.theme-2 .gift__address { margin-top: 22px; max-width: 460px; }
+html.theme-2 .gift__address h4 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 22px;
+  color: #fff;
+  margin-bottom: 4px;
+}
+html.theme-2 .gift__address p { color: #fff; font-size: 14px; font-style: italic; }
+
+/* ============================================================
+   UCAPAN & RSVP
+   ============================================================ */
+html.theme-2 #ucapan { background: #fff var(--t2-kawung); }
+html.theme-2 .wishes__form { gap: 10px; margin-bottom: 36px; }
+html.theme-2 .wishes__form :is(input, select, textarea) {
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 10px 14px;
+  border: 1px solid #ccd5e3;
+  border-radius: 6px;
+  background-color: #fff;
+}
+html.theme-2 .wishes__form :is(input, select, textarea):focus { outline: 2px solid rgba(3, 34, 98, 0.35); }
+html.theme-2 .wishes__form select {
+  border: 1px solid var(--t2-navy);
+  border-radius: 25px;
+  color: var(--t2-navy);
+  text-align: center;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23032262' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+html.theme-2 .wishes__form .btn {
+  justify-self: stretch;
+  background: var(--t2-navy);
+  font-weight: 700;
+  padding: 10px 20px;
+}
+html.theme-2 .wishes__note { color: var(--t2-blue); }
+html.theme-2 .wishes__count { font-family: var(--font-body); font-weight: 700; color: var(--t2-navy); }
+html.theme-2 .wish-item {
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(3, 34, 98, 0.1);
+}
+html.theme-2 .wish-item__name { font-family: var(--font-body); font-weight: 700; color: var(--t2-navy); }
+html.theme-2 .wish-item__badge { background: #e4ebf7; color: var(--t2-navy); }
+html.theme-2 .wish-item__badge--admin { background: var(--t2-navy); color: #fff; }
+html.theme-2 .wish-reply { background: #f1f4fa; }
+html.theme-2 :is(.wish-reply-form input, .wish-reply-form textarea) { font-family: var(--font-body); }
+html.theme-2 .wishes__pager-btn:hover:not(:disabled) { background: var(--t2-navy); }
+
+/* ============================================================
+   PENUTUP
+   ============================================================ */
+html.theme-2 .closing { padding: 500px 0 150px; }
+html.theme-2 .t2-closing-photo { height: 560px; }
+html.theme-2 .t2-closing-photo::after { background: linear-gradient(180deg, transparent 40%, rgba(255, 255, 255, 0.85) 75%, #fff 92%); }
+html.theme-2 .closing .ornament { display: none; }
+html.theme-2 .t2-closing-title { font-size: 34px; color: var(--t2-text); line-height: 1.5; margin-bottom: 14px; }
+html.theme-2 .closing__text { font-size: 14px; color: var(--t2-text); }
+html.theme-2 .closing__thanks { font-family: var(--font-body); font-style: normal; font-weight: 700; font-size: 15px; }
+html.theme-2 .t2-signed { font-weight: 700; font-size: 16px; margin-top: 34px; }
+html.theme-2 .closing__names {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 28px;
+  color: var(--t2-navy);
+  margin-top: 6px;
+}
+
+html.theme-2 .footer {
+  background: var(--t2-navy);
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.15em;
+  font-family: "Lexend", sans-serif;
+  font-size: 12px;
+  padding: 26px 16px;
+}
+
+/* ============================================================
+   ORNAMEN TEMPLATE (assets/theme-2/*.png)
+   Bunga, gunungan & "&" bunga dari template Veloura "Jawa Biru"
+   (lisensi dibeli). Bunga dipasang js/theme-2.js sebagai .t2-fl.
+   ============================================================ */
+html.theme-2 .t2-fl {
+  position: absolute;
+  width: 200px;
+  z-index: 2;
+  pointer-events: none;
+}
+html.theme-2 .t2-fl img {
+  width: 100%;
+  display: block;
+  animation: t2-sway 6s ease-in-out infinite;
+}
+/* sisi kanan apa adanya (tangkai keluar layar ke kanan); sisi kiri dibalik */
+html.theme-2 .t2-fl--L { scale: -1 1; }
+html.theme-2 .t2-fl--L img { transform-origin: 100% 100%; }
+html.theme-2 .t2-fl--R img { transform-origin: 100% 100%; animation-delay: -3s; }
+
+html.theme-2 .t2-fl--cover-l { left: -70px; bottom: -50px; }
+html.theme-2 .t2-fl--cover-r { right: -70px; bottom: -50px; }
+html.theme-2 .t2-fl--ayat-tr { top: 50px; right: -80px; rotate: 15deg; }
+html.theme-2 .t2-fl--ayat-l { top: 150px; left: -100px; rotate: 24deg; }
+html.theme-2 .t2-fl--ayat-bl { bottom: -60px; left: -70px; }
+html.theme-2 .t2-fl--ayat-br { bottom: -60px; right: -70px; }
+/* di belakang foto (z-index foto 3), hanya mengintip dari pojok atas */
+html.theme-2 .t2-fl--couple { top: -34px; width: 150px; z-index: 1; }
+html.theme-2 .t2-fl--couple.t2-fl--R { left: calc(50% + 45px); rotate: -15deg; }
+html.theme-2 .t2-fl--couple.t2-fl--L { right: calc(50% + 45px); rotate: 15deg; }
+html.theme-2 .t2-fl--wish-l { top: 180px; left: -40px; width: 120px; }
+html.theme-2 .t2-fl--wish-r { top: 10px; right: -35px; width: 115px; }
+html.theme-2 .t2-fl--close-l { bottom: -60px; left: -60px; }
+html.theme-2 .t2-fl--close-r { bottom: -60px; right: -60px; }
+
+/* Muncul saat discroll (kelas .t2-in dipasang js/theme-2.js) */
+html.theme-2 .t2-anim { opacity: 0; }
+html.theme-2 .t2-fl.t2-anim.t2-in { animation: t2-rotin 1.8s ease both; }
+
+/* Gunungan: membesar lalu berayun pelan seperti dipegang dalang */
+html.theme-2 .t2-gunungan {
+  display: block;
+  width: 70px;
+  margin: 0 auto 18px;
+  transform-origin: 50% 100%;
+}
+html.theme-2 .t2-gunungan.t2-in {
+  animation: t2-zoomin 1.4s ease both, t2-swing 5s 1.4s ease-in-out infinite;
+}
+
+/* "&" berhias mawar */
+html.theme-2 .couple__amp {
+  width: 80px;
+  height: 88px;
+  margin: 0 auto;
+  font-size: 0;
+  background: url("../assets/theme-2/amp-bunga.png") no-repeat center / contain;
+}
+html.theme-2 .t2-monogram__amp {
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 46px;
+  height: 51px;
+  background: url("../assets/theme-2/amp-bunga.png") no-repeat center / contain;
+}
+html.theme-2 .t2-bank-logo { display: block; height: 22px; width: auto; }
+html.theme-2 .gift-card__bank:has(.t2-bank-logo) { padding: 8px 12px; }
+
+/* ---------- Aset template opsional (dipakai bila file-nya ada) ----------
+   js/theme-2.js memasang kelas di <html> bila file berhasil dimuat:
+   t2-has-cover  -> assets/theme-2/cover.jpg   (ilustrasi cover)
+   t2-has-design -> assets/theme-2/design.jpg  (motif batik kartu)
+   t2-has-card   -> assets/theme-2/bg-card.jpg (tekstur kartu ATM)
+   .hero.t2-video -> assets/theme-2/motion.mp4 (video hero)
+   birds.json     -> animasi burung (Lottie) di cover & hero */
+html.theme-2.t2-has-cover .t2-door__face {
+  background: url("../assets/theme-2/cover.jpg") center / cover no-repeat, var(--t2-paper);
+}
+html.theme-2.t2-has-cover .t2-door__face::after,
+html.theme-2.t2-has-cover .cover .t2-fl { display: none; }
+
+html.theme-2.t2-has-design #ayat > .container {
+  background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)),
+    url("../assets/theme-2/design.jpg") center / cover, #fff;
+}
+html.theme-2.t2-has-design .event-card {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)) padding-box,
+    url("../assets/theme-2/design.jpg") center / cover border-box;
+}
+html.theme-2.t2-has-card :is(.gift-card, .gift__address) {
+  background: linear-gradient(#5576b9, #5576b9), url("../assets/theme-2/bg-card.jpg") center / cover;
+  background-blend-mode: multiply;
+}
+
+html.theme-2 .t2-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+html.theme-2 .hero.t2-video .hero__bg { inset: 0; background: none; }
+html.theme-2 .hero.t2-video .t2-fl { display: none; }
+
+html.theme-2 .t2-birds {
+  position: absolute;
+  top: 10%;
+  left: 0;
+  width: 100%;
+  opacity: 0.4;
+  z-index: 1;
+  pointer-events: none;
+}
+html.theme-2 .t2-birds svg { display: block; }
+
+/* ============================================================
+   DESKTOP: panel kiri + kolom undangan 450px di kanan
+   ============================================================ */
+html.theme-2 .t2-side { display: none; }
+@media (min-width: 900px) {
+  html.theme-2 body { background: var(--t2-paper); }
+  html.theme-2 #main {
+    width: var(--t2-col);
+    margin-left: auto;
+    background: #fff;
+    box-shadow: -8px 0 30px rgba(3, 34, 98, 0.18);
+  }
+  html.theme-2 .cover { left: auto; width: var(--t2-col); }
+  html.theme-2 .t2-side {
+    display: flex;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: calc(100% - var(--t2-col));
+    align-items: flex-end;
+    justify-content: center;
+    text-align: center;
+    background: var(--cover-desktop, var(--cover-mobile)) center 22% / cover no-repeat, #dfe6f1;
+    color: var(--t2-text);
+    overflow: hidden;
+  }
+  html.theme-2 .t2-side::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 35%, var(--t2-paper) 80%);
+    opacity: 0.92;
+  }
+  html.theme-2 .t2-side__text { position: relative; padding: 0 40px 7vh; }
+  html.theme-2 .t2-side__eyebrow { font-family: var(--font-script); font-size: 30px; }
+  html.theme-2 .t2-side__names {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 4.2vw;
+    line-height: 1.1;
+    color: var(--t2-navy);
+  }
+  html.theme-2 .t2-side__date { font-size: 16px; font-weight: 700; letter-spacing: 0.1em; margin-top: 6px; }
+}
+
+/* ============================================================
+   ANIMASI
+   ============================================================ */
+@keyframes t2-kenburns {
+  from { transform: scale(1.12) translate(-1.5%, -1%); }
+  to { transform: scale(1) translate(0, 0); }
+}
+@keyframes t2-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes t2-rotin {
+  from { transform: rotate(-45deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes t2-zoomin {
+  from { transform: scale(0.3); opacity: 0; }
+  50% { opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes t2-swing {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes t2-scroll {
+  0% { opacity: 0; transform: translateY(0); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-2 .t2-slide.is-active,
+  html.theme-2 .t2-savedate__photo::before,
+  html.theme-2 .t2-closing-photo::before,
+  html.theme-2 .t2-scroll::after,
+  html.theme-2 .t2-fl img,
+  html.theme-2 .t2-gunungan,
+  html.theme-2 .t2-anim.t2-in {
+    animation: none;
+  }
+  html.theme-2 .t2-anim { opacity: 1; }
+  html.theme-2 .cover.is-open {
+    opacity: 0;
+    transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+  }
+  html.theme-2 .cover.is-open .t2-door { transform: none; opacity: 1; transition: none; }
+}

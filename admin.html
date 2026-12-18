@@ -150,6 +150,11 @@
         <option value="id">Indonesia</option>
         <option value="en">English</option>
       </select>
+      <label for="genTheme">Tema</label>
+      <select id="genTheme">
+        <option value="1">Tema 1 — Klasik (krem)</option>
+        <option value="2">Tema 2 — Biru Jawa</option>
+      </select>
       <button id="genBtn">Buat Link</button>
 
       <div class="result" id="genResult">
@@ -255,7 +260,9 @@
         const lang = $("genLang").value;
         if (!name) return;
         const hash = encodeGuestHash({ to: name, lang: lang });
-        const link = location.origin + location.pathname.replace(/admin\.html$/, "index.html") + "?g=" + hash;
+        const theme = $("genTheme").value;
+        const link = location.origin + location.pathname.replace(/admin\.html$/, "index.html") + "?g=" + hash +
+          (theme === "2" ? "&theme=2" : "");
         $("genHash").textContent = hash;
         $("genLink").textContent = link;
         $("genResult").classList.add("is-visible");

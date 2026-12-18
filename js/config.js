@@ -60,8 +60,8 @@ const CONFIG = {
 
   // --- Google Calendar (jam dalam WIB) ---
   calendar: {
-    title: "Pernikahan Isnur & Nurul",
-    details: "Akad Nikah & Resepsi Pernikahan Isnur dan Nurul",
+    title: "Pernikahan Nurul & Isnur",
+    details: "Akad Nikah & Resepsi Pernikahan Nurul dan Isnur",
     location:
       "Aula Masjid Nurul Iman, Jl. Merbabu, Karang Tengah, Kota Tangerang, Banten",
     // format: YYYYMMDDTHHMMSS/YYYYMMDDTHHMMSS dalam UTC (WIB - 7 jam)

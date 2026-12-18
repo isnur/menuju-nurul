@@ -173,7 +173,8 @@
   const canWish = guestLocked || !!adminKey;
 
   /* ---------- Data statis dari CONFIG ---------- */
-  const names = `${CONFIG.groom.nickname} & ${CONFIG.bride.nickname}`;
+  // Urutan nama: mempelai wanita dulu.
+  const names = `${CONFIG.bride.nickname} & ${CONFIG.groom.nickname}`;
   $("coverNames").textContent = names;
   $("heroNames").textContent = names;
   $("closingNames").textContent = names;
@@ -334,6 +335,9 @@
     bindCopyButtons();
 
     renderWishes(lastWishes);
+
+    // Beri tahu tema (mis. js/theme-2.js) bahwa konten selesai dirender.
+    document.dispatchEvent(new CustomEvent("wedding:render", { detail: { lang: lang } }));
   }
 
   $("langToggle").addEventListener("click", () => {

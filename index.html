@@ -3,15 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Undangan Pernikahan Isnur &amp; Nurul</title>
-  <meta name="description" content="Undangan pernikahan Isnur & Nurul — The Wedding of Isnur & Nurul" />
+  <title>Undangan Pernikahan Nurul &amp; Isnur</title>
+  <meta name="description" content="Undangan pernikahan Nurul & Isnur — The Wedding of Nurul & Isnur" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:ital,wght@0,300;0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
     rel="stylesheet"
   />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Infant:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Lexend:wght@300;400;500&family=Pinyon+Script&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    // Tema: ?theme=2 memakai tampilan "Biru Jawa" (css/theme-2.css + js/theme-2.js).
+    // Tanpa parameter ini tampilan tetap tema 1.
+    (function () {
+      try {
+        if (new URLSearchParams(location.search).get("theme") === "2")
+          document.documentElement.classList.add("theme-2");
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/theme-2.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>" />
 </head>
 <body class="locked">
@@ -22,7 +37,7 @@
     <div class="cover__overlay"></div>
     <div class="cover__content">
       <p class="cover__eyebrow">The Wedding Of</p>
-      <h1 class="cover__names script" id="coverNames">Isnur &amp; Nurul</h1>
+      <h1 class="cover__names script" id="coverNames">Nurul &amp; Isnur</h1>
       <p class="cover__date" id="coverDate"></p>
       <div class="cover__guest">
         <p class="cover__guest-label" data-i18n="guestLabel">Kepada Yth. Bapak/Ibu/Saudara/i</p>
@@ -51,7 +66,7 @@
       <div class="hero__overlay"></div>
       <div class="hero__content reveal">
         <p class="hero__eyebrow">We Are Getting Married</p>
-        <h2 class="hero__names script" id="heroNames">Isnur &amp; Nurul</h2>
+        <h2 class="hero__names script" id="heroNames">Nurul &amp; Isnur</h2>
         <p class="hero__date" id="heroDate"></p>
         <p class="hero__hashtag" id="heroHashtag"></p>
         <div class="countdown" id="countdown">
@@ -94,19 +109,19 @@
         </div>
         <div class="couple__grid">
           <div class="couple__card reveal">
-            <div class="couple__photo"><img id="groomPhoto" alt="Foto mempelai pria" loading="lazy" /></div>
-            <h3 class="couple__name script" id="groomName"></h3>
-            <p class="couple__fullname" id="groomFullname"></p>
-            <p class="couple__parents" id="groomParents"></p>
-            <a class="couple__ig" id="groomIg" target="_blank" rel="noopener" hidden>📷 Instagram</a>
-          </div>
-          <div class="couple__amp script reveal">&amp;</div>
-          <div class="couple__card reveal">
             <div class="couple__photo"><img id="bridePhoto" alt="Foto mempelai wanita" loading="lazy" /></div>
             <h3 class="couple__name script" id="brideName"></h3>
             <p class="couple__fullname" id="brideFullname"></p>
             <p class="couple__parents" id="brideParents"></p>
             <a class="couple__ig" id="brideIg" target="_blank" rel="noopener" hidden>📷 Instagram</a>
+          </div>
+          <div class="couple__amp script reveal">&amp;</div>
+          <div class="couple__card reveal">
+            <div class="couple__photo"><img id="groomPhoto" alt="Foto mempelai pria" loading="lazy" /></div>
+            <h3 class="couple__name script" id="groomName"></h3>
+            <p class="couple__fullname" id="groomFullname"></p>
+            <p class="couple__parents" id="groomParents"></p>
+            <a class="couple__ig" id="groomIg" target="_blank" rel="noopener" hidden>📷 Instagram</a>
           </div>
         </div>
       </div>
@@ -210,6 +225,7 @@
   </main>
 
   <script src="js/config.js"></script>
+  <script src="js/theme-2.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@ Fitur:
   dilihat semua tamu — lihat [GUESTBOOK.md](GUESTBOOK.md)
 - Musik latar dengan tombol play/pause
 
-Undangan untuk: **Isnur & Nurul** — Sabtu, 9 Januari 2027.
+Undangan untuk: **Nurul & Isnur** — Sabtu, 9 Januari 2027.
 
 ## 🚀 Cara deploy ke GitHub Pages
 
@@ -90,6 +90,30 @@ Pilihan tamu tersimpan otomatis. Bisa juga dipaksa lewat URL: `?lang=en`.
 Teks konten versi Inggris diatur lewat field berakhiran `En` di
 `js/config.js` (mis. `titleEn`, `parentsEn`) — jika dikosongkan, otomatis
 memakai versi Indonesia.
+
+## 🎨 Dua tema
+
+Tambahkan `&theme=2` di URL (mis. `?g=xxxx&theme=2`) untuk tampilan
+**Biru Jawa** — terang dengan aksen navy, bingkai & foto kapsul, ornamen
+gunungan & bunga, slideshow foto di kartu ayat, section *Save The Date*, dan
+di desktop panel foto di kiri + kolom undangan 450px di kanan. Tanpa parameter
+itu tampilan tetap tema 1.
+Data & fitur (hash tamu, buku tamu, mode mempelai, bahasa, musik) sama untuk
+kedua tema. File tema 2: `css/theme-2.css`, `js/theme-2.js`,
+`assets/theme-2/`. Di `admin.html` ada pilihan tema saat membuat link tamu.
+
+Ornamen tema 2 (bunga, gunungan, "&" bermawar, chip kartu, logo bank) berasal
+dari template Veloura **Tema 3D Motion 55 – Jawa Biru** yang sudah dibeli
+lisensinya. File berikut **opsional**: bila ada di `assets/theme-2/`, otomatis
+dipakai; bila tidak ada, tema memakai versi gradasi/CSS.
+
+| File | Dipakai untuk |
+| --- | --- |
+| `cover.jpg` | ilustrasi latar cover |
+| `motion.mp4` + `fallback.jpg` | video animasi di hero |
+| `birds.json` | animasi burung (Lottie) di cover & hero |
+| `design.jpg` | motif batik di kartu ayat & kartu acara |
+| `bg-card.jpg` | tekstur kartu rekening |
 
 ## 👤 Membagikan ke tamu
 

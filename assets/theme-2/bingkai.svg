@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 600" preserveAspectRatio="none">
+  <!-- Bingkai berlekuk (sudut cekung), garis ganda. Digambar sendiri untuk tema 2. -->
+  <g fill="none" stroke="#7d93bd" vector-effect="non-scaling-stroke" stroke-linejoin="round">
+    <path vector-effect="non-scaling-stroke" stroke-width="5" d="M34 4H266A30 30 0 0 0 296 34V566A30 30 0 0 0 266 596H34A30 30 0 0 0 4 566V34A30 30 0 0 0 34 4Z"/>
+    <path vector-effect="non-scaling-stroke" stroke-width="2" stroke-opacity=".8" d="M40 14H260A26 26 0 0 0 286 40V560A26 26 0 0 0 260 586H40A26 26 0 0 0 14 560V40A26 26 0 0 0 40 14Z"/>
+  </g>
+</svg>
